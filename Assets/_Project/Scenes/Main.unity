@@ -1677,6 +1677,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCarry
   carryPoint: {fileID: 1793239281}
+  heavyPickupAnimation: {fileID: 1171942379}
 --- !u!54 &235727116
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -8849,6 +8850,7 @@ GameObject:
   - component: {fileID: 1171942376}
   - component: {fileID: 1171942378}
   - component: {fileID: 1171942377}
+  - component: {fileID: 1171942379}
   m_Layer: 0
   m_Name: Nose
   m_TagString: Untagged
@@ -8856,6 +8858,22 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!111 &1171942379
+Animation:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1171942375}
+  m_Enabled: 1
+  serializedVersion: 4
+  m_Animation: {fileID: 7400000, guid: b0c3ff929b0e433f93be3d3ebcef0005, type: 2}
+  m_Animations:
+  - {fileID: 7400000, guid: b0c3ff929b0e433f93be3d3ebcef0005, type: 2}
+  m_WrapMode: 1
+  m_PlayAutomatically: 0
+  m_AnimatePhysics: 0
+  m_CullingType: 0
 --- !u!4 &1171942376
 Transform:
   m_ObjectHideFlags: 0

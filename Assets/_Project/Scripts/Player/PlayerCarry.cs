@@ -3,6 +3,7 @@ using UnityEngine;
 public class PlayerCarry : MonoBehaviour
 {
     [SerializeField] private Transform carryPoint;
+    [SerializeField] private Animation heavyPickupAnimation;
     public Transform CarryPoint => carryPoint;
 
     private Crystal carried;
@@ -35,7 +36,14 @@ public class PlayerCarry : MonoBehaviour
         carried = crystal;
         crystal.PickUp(carryPoint);
 
-        rb.mass = baseMass + crystal.Weight();
+        float crystalWeight = crystal.Weight();
+        rb.mass = baseMass + crystalWeight;
+
+        if (crystalWeight > 1f && heavyPickupAnimation != null)
+        {
+            heavyPickupAnimation.Stop();
+            heavyPickupAnimation.Play();
+        }
     }
 
     public void DropCargo()
