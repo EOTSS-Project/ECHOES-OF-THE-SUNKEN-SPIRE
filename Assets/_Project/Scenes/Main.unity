@@ -1579,6 +1579,7 @@ GameObject:
   - component: {fileID: 235727115}
   - component: {fileID: 235727119}
   - component: {fileID: 235727120}
+  - component: {fileID: 235727121}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -1724,6 +1725,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerRespawn
   safeTimeAfterRespawn: 1
+--- !u!114 &235727121
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 235727109}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b45cc15b2a1a74e1381b62157d5ded66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimator
+  animator: {fileID: 1386546916}
 --- !u!1 &304278126
 GameObject:
   m_ObjectHideFlags: 0
