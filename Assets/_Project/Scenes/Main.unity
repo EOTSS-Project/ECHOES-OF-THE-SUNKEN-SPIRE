@@ -222,7 +222,7 @@ Animator:
   m_GameObject: {fileID: 12511337}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: f33315a2ed1638b449db578b9bb824ff, type: 2}
+  m_Controller: {fileID: 9100000, guid: fe508a8bc23121445b6479c8f8498257, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 2
   m_ApplyRootMotion: 0
@@ -8858,22 +8858,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!111 &1171942379
-Animation:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1171942375}
-  m_Enabled: 1
-  serializedVersion: 4
-  m_Animation: {fileID: 7400000, guid: b0c3ff929b0e433f93be3d3ebcef0005, type: 2}
-  m_Animations:
-  - {fileID: 7400000, guid: b0c3ff929b0e433f93be3d3ebcef0005, type: 2}
-  m_WrapMode: 1
-  m_PlayAutomatically: 0
-  m_AnimatePhysics: 0
-  m_CullingType: 0
 --- !u!4 &1171942376
 Transform:
   m_ObjectHideFlags: 0
@@ -8946,6 +8930,23 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1171942375}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!111 &1171942379
+Animation:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1171942375}
+  m_Enabled: 1
+  serializedVersion: 4
+  m_Animation: {fileID: 7400000, guid: b0c3ff929b0e433f93be3d3ebcef0005, type: 2}
+  m_Animations:
+  - {fileID: 7400000, guid: b0c3ff929b0e433f93be3d3ebcef0005, type: 2}
+  m_WrapMode: 1
+  m_PlayAutomatically: 0
+  m_AnimatePhysics: 0
+  m_UpdateMode: 0
+  m_CullingType: 0
 --- !u!1 &1198757780
 GameObject:
   m_ObjectHideFlags: 0
