@@ -177,3 +177,40 @@ The current score and weight values were retained because there was insufficient
 The HUD, timer, game-over panel, and restart functionality were successfully verified during individual gameplay testing. The integration works as expected in the tested scenarios.
 
 **Test Status:** Individual integration testing completed. Independent player testing is pending. 
+
+## Week 9 – Feel Notes
+
+**Implemented by: Ahmet Yağız Demirci**
+
+### What Each Animation Tells the Player
+
+| Clip | Setup | What the player reads from it |
+| --- | --- | --- |
+| Courier_Idle | Scale.y 1 → 1.05 → 1, 1 s loop | The courier is alive and waiting; the game is not frozen. |
+| Courier_Walk | Rotation.z ±6°, state speed 2 | The courier is moving under its own power. |
+| Courier_Jump | Stretch (0.8, 1.25, 0.8) → squash (1.15, 0.85, 1.15), state speed 3, no loop | The jump input was accepted on that exact frame. |
+| Courier_HeavyPickup | 0.35 s, plays once | This crystal is heavy: expect slower movement and lower jumps. |
+| GameOver_Show | Alpha 0 → 1, Scale 0.8 → 1, Unscaled Time | The round is over; the panel arrives smoothly even though the game is stopped. |
+
+### Observations
+
+- **Walking with a heavy crystal:** Max speed is 5 and CT_Heavy halves it to 2.5, still far above the MoveSpeed 0.5 threshold, so the walk clip keeps playing correctly. However, the sway runs at the same rate as when empty (state speed is fixed at 2). The body does not "look" heavier while walking; only the pickup clip shows the weight.
+- **Jumping with a heavy crystal:** The jump impulse is halved with CT_Heavy, but Courier_Jump plays the same strong stretch. The stretch suggests a full jump, then the courier rises only half as high. A smaller stretch for heavy loads would match better.
+- **Sliding on slopes:** MoveSpeed is taken from the horizontal Rigidbody velocity. If the courier slides down a slope without input, the walk clip also plays, so sliding looks like walking.
+- **Falling:** Vertical speed is ignored (v.y = 0), so falling and rising water do not trigger the walk clip. This works as intended.
+- **Landing:** Courier_Jump returns to Idle only after the clip ends (Has Exit Time, 0.25 s blend). If the player starts walking right after landing, the walk clip starts a moment later.
+- **Physics stays on the root:** The clips only change Scale and Rotation of Visual and Apply Root Motion is off, so animation never moves the collider.
+
+### Checklist
+
+- Round Length is 120 seconds (the value chosen in Week 7, unchanged).
+- GameOverPanel is inactive at startup.
+- Apply Root Motion is off on Visual.
+- GameOverPanel Animator Update Mode is Unscaled Time.
+- Main scene is in the Scene List.
+
+### Suggestions for Next Week
+
+- Drive the Courier_Walk state speed from MoveSpeed, so a loaded courier sways more slowly.
+- Use a softer jump stretch when carrying a heavy crystal.
+- Use a separate "slide" state, or a minimum input check, so sliding does not play the walk clip.
