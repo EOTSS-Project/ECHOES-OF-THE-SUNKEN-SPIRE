@@ -149,3 +149,31 @@ The current score and weight values were retained because there was insufficient
 - Compare light and heavy cargo movement in a controlled test before adjusting the balance values.
 
 **Test Status:** Partially completed. Further heavy cargo testing is recommended.
+
+
+## Week 7 – Glance Test
+
+**Implemented by: Tuğçe Naz Eser**
+
+### Gameplay Test Results
+
+- Score and remaining time are clearly visible during gameplay.
+- The Play Again button is easy to locate and successfully restarts the game.
+- The 120-second round duration provides a challenging gameplay experience.
+- The game-over panel correctly displays the current score and best score.
+
+### Integration Checklist
+
+- HUD and round timer are working correctly.
+- Round Length is set to 120 seconds.
+- GameOverPanel is inactive at startup.
+- Main scene is included in the Scene List.
+- TextMesh Pro resources are available locally.
+- HUD texts are displayed correctly in 4:3 aspect ratio.
+- No red Console errors were detected.
+
+### Final Evaluation
+
+The HUD, timer, game-over panel, and restart functionality were successfully verified during individual gameplay testing. The integration works as expected in the tested scenarios.
+
+**Test Status:** Individual integration testing completed. Independent player testing is pending. 
