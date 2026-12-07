@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -9,12 +10,14 @@ public class PlayerJump : MonoBehaviour
     private Rigidbody rb;
     private InputAction jumpAction;
     private PlayerCarry carry;
+    private PlayerAnimator anim;
 
     void Start()
     {
         rb = GetComponent<Rigidbody>();
         carry = GetComponent<PlayerCarry>();
         jumpAction = InputSystem.actions.FindAction("Jump");
+        anim = GetComponent<PlayerAnimator>();
     }
 
     void Update()
@@ -27,6 +30,11 @@ public class PlayerJump : MonoBehaviour
         // rb.mass ile çarparak artan kütlenin zıplamayı sıfırlamasını engelliyoruz
         Vector3 jumpImpulse = Vector3.up * (jumpForce * jumpMultiplier * rb.mass);
         rb.AddForce(jumpImpulse, ForceMode.Impulse);
+
+        if (anim != null)
+        {
+            anim.Jumped();
+        }
     }
 
     bool IsGrounded()
