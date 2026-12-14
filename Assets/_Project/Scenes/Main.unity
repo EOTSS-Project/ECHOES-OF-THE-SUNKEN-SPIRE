@@ -1742,6 +1742,7 @@ MonoBehaviour:
   groundLayers:
     serializedVersion: 2
     m_Bits: 8
+  jumpSound: {fileID: 8300000, guid: 65c51a916d49dbc4da605decedeac38f, type: 3}
 --- !u!114 &235727119
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7377,6 +7378,8 @@ MonoBehaviour:
   carry: {fileID: 235727115}
   water: {fileID: 568326345}
   round: {fileID: 575795175}
+  hitSound: {fileID: 8300000, guid: ea7ab440c4056e64ba43a4434a76e5ec, type: 3}
+  playerVoice: {fileID: 235727122}
 --- !u!4 &953957742
 Transform:
   m_ObjectHideFlags: 0

@@ -6,11 +6,13 @@ public class PlayerJump : MonoBehaviour
 {
     [SerializeField] private float jumpForce = 4f;
     [SerializeField] private LayerMask groundLayers;
+    [SerializeField] private AudioClip jumpSound; // YENİ: Zıplama ses yuvası
 
     private Rigidbody rb;
     private InputAction jumpAction;
     private PlayerCarry carry;
     private PlayerAnimator anim;
+    private AudioSource voice; // YENİ: Player üzerindeki hoparlör
 
     void Start()
     {
@@ -18,6 +20,7 @@ public class PlayerJump : MonoBehaviour
         carry = GetComponent<PlayerCarry>();
         jumpAction = InputSystem.actions.FindAction("Jump");
         anim = GetComponent<PlayerAnimator>();
+        voice = GetComponent<AudioSource>(); // YENİ: AudioSource bileşenini bul
     }
 
     void Update()
@@ -34,6 +37,12 @@ public class PlayerJump : MonoBehaviour
         if (anim != null)
         {
             anim.Jumped();
+        }
+        // YENİ: Zıplama anında hafif ton farkıyla sesi çal
+        if (voice != null && jumpSound != null)
+        {
+            voice.pitch = Random.Range(0.95f, 1.05f);
+            voice.PlayOneShot(jumpSound);
         }
     }
 

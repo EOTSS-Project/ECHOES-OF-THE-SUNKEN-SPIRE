@@ -9,6 +9,8 @@ public class GameHUD : MonoBehaviour
     [SerializeField] private PlayerCarry carry;
     [SerializeField] private RisingWater water;
     [SerializeField] private Round round;
+    [SerializeField] private AudioClip hitSound;
+    [SerializeField] private AudioSource playerVoice; // Eğer script Player üzerinde değilse Inspector'dan sürükleyeceğiz
 
     private string message;
     private float messageUntil;
@@ -107,6 +109,12 @@ public class GameHUD : MonoBehaviour
 
     void OnDied(string reason)
     {
+        // YENİ: Tehlike veya su teması anında hasar sesini çal
+        if (playerVoice != null && hitSound != null)
+        {
+            playerVoice.pitch = 1f;
+            playerVoice.PlayOneShot(hitSound);
+        }
         deathCount++;
         if (deathCount >= MaxDeaths)
         {
