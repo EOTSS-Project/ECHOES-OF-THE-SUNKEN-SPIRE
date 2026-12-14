@@ -4,12 +4,17 @@ public class PlayerCarry : MonoBehaviour
 {
     [SerializeField] private Transform carryPoint;
     [SerializeField] private Animation heavyPickupAnimation;
+    [SerializeField] private AudioClip pickupSound;
+    [SerializeField] private AudioClip lightDropSound;
+    [SerializeField] private AudioClip heavyDropSound;
+    [SerializeField] private CargoType heavyCargoType;
     public Transform CarryPoint => carryPoint;
 
     private Crystal carried;
     public Crystal CarriedCrystal => carried; // GameHUD'un kargo rengini bilmesi için eklendi
 
     private Rigidbody rb;
+    private AudioSource voice;
     private float baseMass;
 
     public float CurrentSpeedMultiplier => (carried != null && carried.Type != null) ? carried.Type.SpeedMultiplier : 1f;
@@ -19,6 +24,7 @@ public class PlayerCarry : MonoBehaviour
     {
         rb = GetComponent<Rigidbody>();
         baseMass = rb.mass;
+        voice = GetComponent<AudioSource>();
     }
 
     public bool IsCarrying()
@@ -35,6 +41,8 @@ public class PlayerCarry : MonoBehaviour
 
         carried = crystal;
         crystal.PickUp(carryPoint);
+        if (voice != null && pickupSound != null)
+            voice.PlayOneShot(pickupSound);
 
         float crystalWeight = crystal.Weight();
         rb.mass = baseMass + crystalWeight;
@@ -50,9 +58,15 @@ public class PlayerCarry : MonoBehaviour
     {
         if (!IsCarrying()) return;
 
+        bool isHeavy = heavyCargoType != null && carried.Type == heavyCargoType;
+        AudioClip dropSound = isHeavy ? heavyDropSound : lightDropSound;
+
         carried.Drop();
         carried = null;
         rb.mass = baseMass;
+
+        if (voice != null && dropSound != null)
+            voice.PlayOneShot(dropSound);
     }
 
     public void ResetCarriedToSpawn()

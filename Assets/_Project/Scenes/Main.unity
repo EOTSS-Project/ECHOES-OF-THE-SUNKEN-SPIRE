@@ -1679,6 +1679,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCarry
   carryPoint: {fileID: 1793239281}
   heavyPickupAnimation: {fileID: 1171942379}
+  pickupSound: {fileID: 8300000, guid: 215d4cac88518ac4b8fa7bfb8291f1c0, type: 3}
+  lightDropSound: {fileID: 8300000, guid: 6b99e45a966d8be4691c142ce7e261c6, type: 3}
+  heavyDropSound: {fileID: 8300000, guid: 29ad9d79c9eb68d4e88bb6d6c0f9a872, type: 3}
+  heavyCargoType: {fileID: 11400000, guid: a4379692688484a559afc6ede5ac79a9, type: 2}
 --- !u!54 &235727116
 Rigidbody:
   m_ObjectHideFlags: 0
