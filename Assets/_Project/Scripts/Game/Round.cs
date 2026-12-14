@@ -32,7 +32,7 @@ public class Round : MonoBehaviour
         if (timeLeft < 0f) timeLeft = 0f;
         ShowHud();
 
-        if (timeLeft <= 0f) EndRound("Süre doldu! Kule sulara gömüldü...");
+        if (timeLeft <= 0f) EndRound("Süre doldu! Kule sulara gömüldü...", false);
     }
 
     // a sanctuary deposit calls this (through GameHUD)
@@ -43,12 +43,12 @@ public class Round : MonoBehaviour
     }
 
     // time's up, the summit or the last death ends the round
-    public void EndRound(string message)
+    public void EndRound(string message, bool isWin = false)
     {
         if (over) return;
         over = true;
         Time.timeScale = 0f; // stop the world
-        gameOver.Show(message, score);
+        gameOver.Show(message, score, isWin);
     }
 
     // write both numbers on the screen
