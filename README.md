@@ -214,3 +214,20 @@ The HUD, timer, game-over panel, and restart functionality were successfully ver
 - Drive the Courier_Walk state speed from MoveSpeed, so a loaded courier sways more slowly.
 - Use a softer jump stretch when carrying a heavy crystal.
 - Use a separate "slide" state, or a minimum input check, so sliding does not play the walk clip.
+
+## Week 9 - Freeze-Frame Test
+
+**Implemented by: Mehmet Kaan Göztaş**
+
+The game was paused at random moments during idle, walking,
+and jumping animations to evaluate character readability.
+
+| Animation | Observation | Result |
+|-----------|-------------|--------|
+| Idle | Standing still with a subtle breathing motion. | Passed |
+| Walk | Moving with a clear side-to-side body tilt. | Passed |
+| Jump | Jumping with a noticeable vertical stretch. | Passed |
+
+**Conclusion:** All three actions were clearly distinguishable
+from frozen frames during individual testing. The animations
+successfully communicated the character's current action.
