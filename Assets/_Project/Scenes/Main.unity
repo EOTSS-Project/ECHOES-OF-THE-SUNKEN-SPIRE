@@ -11154,7 +11154,16 @@ MonoBehaviour:
   - {fileID: 1441563147}
   - {fileID: 694897377}
   - {fileID: 1497131422}
-  waves: []
+  waves:
+  - startTime: 6
+    count: 1
+    speed: 3
+  - startTime: 60
+    count: 2
+    speed: 3.5
+  - startTime: 90
+    count: 2
+    speed: 4.2
   waveText: {fileID: 1866958656}
   warnSound: {fileID: 8300000, guid: adc5a88106e030942b801203d8bde809, type: 3}
 --- !u!4 &1391515527
