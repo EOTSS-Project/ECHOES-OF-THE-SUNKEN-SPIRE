@@ -197,8 +197,8 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
-  sightRange: 8
-  loseRange: 12
+  sightRange: 2
+  loseRange: 3.5
 --- !u!1 &2591594724254151035
 GameObject:
   m_ObjectHideFlags: 0

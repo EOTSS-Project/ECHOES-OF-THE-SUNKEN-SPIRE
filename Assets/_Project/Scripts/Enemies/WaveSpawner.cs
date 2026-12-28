@@ -21,6 +21,7 @@ public class WaveSpawner : MonoBehaviour
     private AudioSource speaker;
     private float clock;
     private int next;
+    private readonly HashSet<Transform> used = new HashSet<Transform>(); // one enemy per platform
 
     void Start()
     {
@@ -49,7 +50,7 @@ public class WaveSpawner : MonoBehaviour
             speaker.PlayOneShot(warnSound);
     }
 
-    // The gates that are dry and still ahead of the player, in list order (bottom to top)
+    // The gates that are free, dry and still ahead of the player, in list order (bottom to top)
     List<Transform> OpenGates()
     {
         var open = new List<Transform>();
@@ -57,7 +58,7 @@ public class WaveSpawner : MonoBehaviour
 
         foreach (Transform gate in gates)
         {
-            if (gate == null) continue;
+            if (gate == null || used.Contains(gate)) continue;
             if (water != null && gate.position.y < water.TopY + aboveWater) continue;
             if (player != null && gate.position.y < player.FeetY + abovePlayer) continue;
             open.Add(gate);
@@ -67,9 +68,10 @@ public class WaveSpawner : MonoBehaviour
 
     void SpawnWave(Wave wave, List<Transform> open)
     {
-        for (int i = 0; i < wave.count; i++)
+        for (int i = 0; i < wave.count && i < open.Count; i++)
         {
-            Transform gate = open[i % open.Count];
+            Transform gate = open[i];
+            used.Add(gate);
             Enemy enemy = Instantiate(enemyPrefab, gate.position, gate.rotation);
             enemy.Setup(PatrolPointsOf(gate), wave.speed);
         }
