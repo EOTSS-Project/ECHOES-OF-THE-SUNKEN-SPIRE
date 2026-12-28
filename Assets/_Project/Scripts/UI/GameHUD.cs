@@ -168,7 +168,7 @@ public class GameHUD : MonoBehaviour
         Cursor.visible = true;
         Time.timeScale = 0f;
         if (round != null)
-            round.EndRound("Zirveye ulaştın! Kule ışığına kavuştu.");
+            round.EndRound("Zirveye ulaştın! Kule ışığına kavuştu.", true);
     }
 
     public void TriggerLose()
