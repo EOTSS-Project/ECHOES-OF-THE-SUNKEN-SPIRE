@@ -6,15 +6,19 @@ public class Enemy : MonoBehaviour
     [SerializeField] private Transform[] patrolPoints;
     [SerializeField] private float sightRange = 8f;
     [SerializeField] private float loseRange = 12f;
+    [SerializeField] private float patrolSpeed = 1.1f; // calm on patrol, the wave speed is for chasing
 
     private NavMeshAgent agent;
     private Transform player;
     private PlayerCarry carry;
     private bool chasing;
+    private int nextPoint;
+    private float chaseSpeed;
 
     void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
+        chaseSpeed = agent.speed;
     }
 
     void Start()
@@ -27,15 +31,14 @@ public class Enemy : MonoBehaviour
             carry = player.GetComponent<PlayerCarry>();
         }
 
-        GoToRandomPoint();
+        GoToNextPoint();
     }
 
     public void Setup(Transform[] points, float speed)
     {
         patrolPoints = points;
 
-        if (agent != null)
-            agent.speed = speed;
+        chaseSpeed = speed;
     }
 
     void Update()
@@ -56,8 +59,10 @@ public class Enemy : MonoBehaviour
             if (chasing && (!wantsCrystal || distance > loseRange))
             {
                 chasing = false;
-                GoToRandomPoint();
+                GoToNextPoint();
             }
+
+            agent.speed = chasing ? chaseSpeed : patrolSpeed;
 
             if (chasing)
             {
@@ -67,12 +72,14 @@ public class Enemy : MonoBehaviour
         }
 
         if (Arrived())
-            GoToRandomPoint();
+            GoToNextPoint();
     }
 
-    void GoToRandomPoint()
+    void GoToNextPoint()
     {
-        int i = Random.Range(0, patrolPoints.Length);
+        // In order, so the enemy walks the whole edge back and forth
+        int i = nextPoint % patrolPoints.Length;
+        nextPoint = i + 1;
 
         if (patrolPoints[i] != null)
             agent.SetDestination(patrolPoints[i].position);
@@ -81,6 +88,6 @@ public class Enemy : MonoBehaviour
     bool Arrived()
     {
         return !agent.pathPending &&
-               agent.remainingDistance < 0.5f;
+               agent.remainingDistance < 0.15f;
     }
 }
