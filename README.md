@@ -231,3 +231,42 @@ and jumping animations to evaluate character readability.
 **Conclusion:** All three actions were clearly distinguishable
 from frozen frames during individual testing. The animations
 successfully communicated the character's current action.
+
+## Enemy Rules
+
+### Enemy Behavior
+- Enemies patrol randomly between predefined patrol points using Unity NavMesh.
+- Enemies detect and chase the player when the player is carrying cargo and enters their detection range.
+- Enemies continue chasing the player while the cargo is being carried.
+- When an enemy touches the player, the carried cargo drops to the ground.
+- After the cargo is dropped, the enemy stops chasing and returns to its normal patrol behavior.
+
+### Enemy Placement
+- Patrol points define the enemy's patrol destinations.
+- Patrol points should be placed on reachable NavMesh areas.
+- Elevated crates and inaccessible platforms may cause navigation issues.
+
+### Rising Water Interaction
+- The arena contains a rising water system.
+- When the water level rises, enemies can become submerged and disappear from the player's view.
+
+### Enemy Behavior Testing
+- Enemy behavior was tested with the rising water object temporarily disabled.
+- Random patrol, player detection, chasing, cargo dropping and returning to patrol were successfully observed.
+- No behavioral problems were observed during this test with the water disabled.
+- The rising water system should be considered when evaluating enemy visibility and placement.
+
+## Difficulty Notes
+
+### Wave System
+The game is designed to use a three-wave enemy spawning system.
+Each wave is intended to increase difficulty through additional enemies and increased movement speed.
+
+### Current Testing Status
+- The first enemy spawn was observed during testing.
+- The second and third waves have not yet been successfully verified.
+- Further testing and WaveSpawner configuration checks are required to confirm the complete wave progression.
+
+### Enemy Difficulty Evaluation
+Enemy behavior was tested separately with the rising water temporarily disabled.
+The enemy successfully detected and chased the player carrying cargo, dropped the cargo upon contact, and returned to patrol afterward.
