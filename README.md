@@ -270,3 +270,14 @@ Each wave is intended to increase difficulty through additional enemies and incr
 ### Enemy Difficulty Evaluation
 Enemy behavior was tested separately with the rising water temporarily disabled.
 The enemy successfully detected and chased the player carrying cargo, dropped the cargo upon contact, and returned to patrol afterward.
+
+## Credits
+
+All sounds are in `Assets/_Project/Audio/W10_Sounds/`.
+
+- `pickup`, `deliver`, `jump`, `hit`, `round_over`, `music_loop`: Week 10 sound pack, synthesised for the Game Design course, free to use
+- `game_start`: "game start" by mokasza, https://freesound.org/people/mokasza/sounds/810178/, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+- `light_drop`: "snd_small_object_hit.wav" by gristi, https://freesound.org/people/gristi/sounds/562199/, CC0
+- `heavy_drop`: "Heavy Boulder Thud" by DRAGON-STUDIO, https://pixabay.com/sound-effects/film-special-effects-heavy-boulder-thud-515257/, Pixabay Content License
+- `drown_splash`: "Water Splash" by Universfield, https://pixabay.com/sound-effects/film-special-effects-water-splash-229315/, Pixabay Content License
+- `music_guitar_loop`: "Relaxing Guitar Loop V5" by IdoBerg, https://pixabay.com/sound-effects/musical-relaxing-guitar-loop-v5-245859/, Pixabay Content License
